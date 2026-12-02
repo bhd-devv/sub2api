@@ -46,6 +46,14 @@ func RegisterUserRoutes(
 			user.POST("/auth-identities/bind/start", h.User.StartIdentityBinding)
 			user.GET("/api-keys/:id/usage/daily", panelRateLimiter.Heavy(), h.Usage.GetMyAPIKeyDailyUsage)
 			user.GET("/platform-quotas", h.User.GetMyPlatformQuotas)
+			if h.SharedAccess != nil {
+				shares := user.Group("/shared-access", h.SharedAccess.RequireUserSession)
+				shares.GET("", panelRateLimiter.Heavy(), h.SharedAccess.GetSharedAccess)
+				shares.GET("/keys/:key_id", h.SharedAccess.RevealKey)
+				shares.GET("/groups/:group_id/accounts", h.SharedAccess.ListAccounts)
+				shares.GET("/groups/:group_id/accounts/:account_id/limits", panelRateLimiter.Heavy(), h.SharedAccess.GetLimits)
+				shares.POST("/groups/:group_id/accounts/:account_id/reset", panelRateLimiter.Heavy(), h.SharedAccess.Reset)
+			}
 
 			// 通知邮箱管理
 			notifyEmail := user.Group("/notify-email")
