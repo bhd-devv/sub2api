@@ -54,12 +54,17 @@
                   type="button"
                   class="btn btn-secondary btn-sm"
                   :aria-expanded="openGroup === group.id"
+                  :disabled="resettingAccount !== null"
                   @click="openGroup = openGroup === group.id ? null : group.id"
                 >
                   {{ openGroup === group.id ? t('sharedAccess.closeGroup') : t('sharedAccess.openGroup') }}
                 </button>
               </div>
-              <SharedGroupAccounts v-if="openGroup === group.id" :group="group" />
+              <SharedGroupAccounts
+                v-if="openGroup === group.id"
+                v-model:resetting-account="resettingAccount"
+                :group="group"
+              />
             </li>
           </ul>
         </section>
@@ -86,6 +91,7 @@ const loading = ref(true)
 const failed = ref(false)
 const data = ref<Awaited<ReturnType<typeof getSharedAccess>>>()
 const openGroup = ref<number | null>(null)
+const resettingAccount = ref<number | null>(null)
 const pendingKeys = ref(new Set<number>())
 const revealedKeys = ref(new Map<number, string>())
 
