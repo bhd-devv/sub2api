@@ -43,6 +43,18 @@ backend. PostgreSQL 18 і Redis 8 запускаються поруч. Зале�
 `services.sub2api.environment` за зразком наявних змінних і задай їх значення
 в **Environment Variables** Coolify.
 
+## Проксі з VPN Proxy Manager
+
+Сервіс `sub2api` під'єднаний до спільної мережі Coolify `coolify`, де VPN Proxy Manager
+публікує проксі під постійним аліасом `mihomo-proxy`. Імена контейнерів, які Coolify
+змінює при редеплої, тут не використовуються, тому адреса не змінюється:
+
+```
+socks5://USER:PASS@mihomo-proxy:20000
+```
+
+Бази `postgres` і `redis` лишаються лише у внутрішній мережі цього стеку.
+
 ## Оновлення та дані
 
 Кожне розгортання збирає образ із поточного checkout вибраної гілки.
