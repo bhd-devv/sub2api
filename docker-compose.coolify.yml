@@ -38,13 +38,15 @@ services:
       SERVER_PORT: "8080"
       SERVER_MODE: release
       RUN_MODE: ${RUN_MODE:-standard}
-      DATABASE_HOST: postgres
+      # Unique hostnames: on the shared coolify network the bare names `postgres` and
+      # `redis` also resolve to Coolify's own database and Redis.
+      DATABASE_HOST: sub2api-postgres
       DATABASE_PORT: "5432"
       DATABASE_USER: ${POSTGRES_USER:-sub2api}
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in Coolify}
       DATABASE_DBNAME: ${POSTGRES_DB:-sub2api}
       DATABASE_SSLMODE: disable
-      REDIS_HOST: redis
+      REDIS_HOST: sub2api-redis
       REDIS_PORT: "6379"
       REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in Coolify}
       ADMIN_EMAIL: ${ADMIN_EMAIL:?Set ADMIN_EMAIL in Coolify}
@@ -69,6 +71,10 @@ services:
   postgres:
     image: postgres:18-alpine
     restart: unless-stopped
+    networks:
+      default:
+        aliases:
+          - sub2api-postgres
     volumes:
       - postgres_data:/var/lib/postgresql/data
     environment:
@@ -92,6 +98,10 @@ services:
   redis:
     image: redis:8-alpine
     restart: unless-stopped
+    networks:
+      default:
+        aliases:
+          - sub2api-redis
     volumes:
       - redis_data:/data
     command:

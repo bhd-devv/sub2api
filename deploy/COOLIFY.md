@@ -53,7 +53,9 @@ backend. PostgreSQL 18 і Redis 8 запускаються поруч. Зале�
 socks5://USER:PASS@mihomo-proxy:20000
 ```
 
-Бази `postgres` і `redis` лишаються лише у внутрішній мережі цього стеку.
+Бази `postgres` і `redis` лишаються лише у внутрішній мережі цього стеку, і `sub2api`
+звертається до них за унікальними іменами `sub2api-postgres` і `sub2api-redis`: у мережі
+`coolify` прості імена `postgres` і `redis` належать базі та Redis самого Coolify.
 
 ## Оновлення та дані
 
